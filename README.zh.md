@@ -41,10 +41,10 @@ flowchart LR
 | **Tier 3**：Anti-Pickle 与严格 RFC-8259 准入门 | 恶意拦截 / 合法放行 | `—` | **`100.0%`（`13 / 13`）** 拦截 · **`100.0%`（`3 / 3`）** 放行 |
 | **Tier 3**：15 类 OOD 凭据全跨度脱敏 | 密钥召回率 / 良性诱饵误报率 | 未测量 | **`100.0%`（`15 / 15`）** 召回 · **`0.0%`（`0 / 16`）** 误报 |
 
-## Apple HIG 可观测性控制台
+## Carbon Telemetry Deck 可观测性控制台（中英双语）
 
-![Telemetry Inspector Dark 1440](docs/screenshots/01_inspector_dark_1440.png)
-![Benchmarks 1440](docs/screenshots/05_benchmarks_1440.png)
+![遥测暗夜主从工位 1440（中文）](docs/screenshots/08_inspector_dark_1440_zh.png)
+![温控压测与 SQLite WAL 实验台 1440（浅色中文）](docs/screenshots/09_stress_wal_light_1440_zh.png)
 
 ## 锁定 REST API（`8` 个端点）
 

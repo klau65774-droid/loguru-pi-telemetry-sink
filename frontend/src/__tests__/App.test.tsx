@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { DICTIONARIES, PRESET_ZH_MAP, localizePreset } from "../i18n";
 
 describe("Apple HIG console structure & invariants", () => {
   it("uses FOUC-free pre-React theme init and light-dark meta in index.html", () => {
@@ -53,5 +54,25 @@ describe("Console accessibility and motion regressions", () => {
       expect(tables.length).toBeGreaterThan(0);
       expect(src.match(/role="region" aria-label="[^"]+" tabIndex=\{0\}/g)).toHaveLength(tables.length);
     }
+  });
+
+  it("supports EN / 中文 bilingual toggle with complete Chinese UI dictionaries", () => {
+    const appSrc = readFileSync(resolve(process.cwd(), "src/App.tsx"), "utf-8");
+    const html = readFileSync(resolve(process.cwd(), "index.html"), "utf-8");
+    expect(appSrc).toContain('setLang((prev) => (prev === "en" ? "zh" : "en"))');
+    expect(appSrc).toContain('document.documentElement.lang = lang === "zh" ? "zh-CN" : "en"');
+    expect(html).toContain('params.get("lang")');
+    expect(DICTIONARIES.en.tabs.inspector).toBe("Inspector");
+    expect(DICTIONARIES.zh.tabs.inspector).toBe("遥测审查");
+    expect(DICTIONARIES.zh.tabs.lab).toBe("压测与 WAL");
+    expect(DICTIONARIES.zh.lab.runBtn).toBe("运行双轴实验");
+    expect(Object.keys(PRESET_ZH_MAP)).toHaveLength(8);
+    const localized = localizePreset("zh", "crlf-ansi-log-forging", {
+      title: "fallback",
+      category: "fallback",
+      description: "fallback",
+    });
+    expect(localized.title).toContain("CRLF + ANSI");
+    expect(/[\u4e00-\u9fff]/.test(localized.title)).toBe(true);
   });
 });

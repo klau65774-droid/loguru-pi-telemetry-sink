@@ -6,38 +6,59 @@
   --dur-base: 220ms;
   --dur-slow: 320ms;
 
-  --bg-canvas: light-dark(#F5F5F7, #000000);
-  --bg-surface: light-dark(#FFFFFF, #1C1C1E);
-  --bg-elevated: light-dark(#FFFFFF, #2C2C2E);
-  --bg-subtle: light-dark(#EBEBF0, #141416);
-  --bg-vibrancy: light-dark(rgba(245, 245, 247, 0.78), rgba(28, 28, 30, 0.78));
+  /* Carbon Telemetry Deck (Dark #0D1117 / Light Inverse #F6F8FA) */
+  --bg-canvas: light-dark(#F6F8FA, #0D1117);
+  --bg-surface: light-dark(#FFFFFF, #151B23);
+  --bg-elevated: light-dark(#EEF1F4, #1C232D);
+  --bg-subtle: light-dark(#F0F3F6, #11161E);
+  --bg-code: light-dark(#F6F8FA, #0B0F14);
+  --bg-vibrancy: light-dark(rgba(255, 255, 255, 0.92), rgba(21, 27, 35, 0.92));
 
-  --text-primary: light-dark(#1D1D1F, #F5F5F7);
-  --text-secondary: light-dark(#56565D, #B2B2B9);
-  --text-tertiary: light-dark(#86868B, #6E6E73);
+  --text-primary: light-dark(#1F2328, #E6EDF3);
+  --text-secondary: light-dark(#57606A, #8B949E);
+  --text-tertiary: light-dark(#6E7781, #6E7681);
 
-  --border-hairline: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.12));
-  --border-strong: light-dark(rgba(0, 0, 0, 0.16), rgba(255, 255, 255, 0.22));
+  --border-hairline: light-dark(#D0D7DE, #26303D);
+  --border-strong: light-dark(#B1BAC4, #364150);
+  --border-muted: light-dark(#D8DEE4, #21262D);
 
-  --accent-blue: light-dark(#004DA6, #73B9FF);
-  --accent-green: light-dark(#12652A, #53DE78);
-  --accent-red: light-dark(#A2091A, #FF918B);
-  --accent-amber: light-dark(#823700, #FFBC58);
+  /* Single Primary Accent: Telemetry Amber */
+  --accent-amber: light-dark(#B45309, #F59E0B);
+  --accent-amber-ink: light-dark(#FFFFFF, #0D1117);
+  --accent-amber-soft: light-dark(rgba(180, 83, 9, 0.11), rgba(245, 158, 11, 0.14));
+  --accent-amber-border: light-dark(rgba(180, 83, 9, 0.35), rgba(245, 158, 11, 0.38));
 
-  --accent-blue-soft: light-dark(rgba(0, 122, 255, 0.12), rgba(10, 132, 255, 0.18));
-  --accent-green-soft: light-dark(rgba(36, 138, 61, 0.12), rgba(48, 209, 88, 0.16));
-  --accent-red-soft: light-dark(rgba(215, 0, 21, 0.11), rgba(255, 69, 58, 0.18));
-  --accent-amber-soft: light-dark(rgba(178, 80, 0, 0.12), rgba(255, 159, 10, 0.18));
+  /* Muted Semantic Status Tokens */
+  --accent-green: light-dark(#047857, #10B981);
+  --accent-green-soft: light-dark(#ECFDF5, rgba(16, 185, 129, 0.12));
+  --accent-green-border: light-dark(rgba(4, 120, 87, 0.32), rgba(16, 185, 129, 0.34));
 
-  --shadow-card: 0 1px 4px light-dark(rgba(0, 0, 0, 0.06), rgba(0, 0, 0, 0.45));
-  --shadow-glider: 0 1px 3px light-dark(rgba(0, 0, 0, 0.14), rgba(0, 0, 0, 0.6));
+  --accent-red: light-dark(#B91C1C, #EF4444);
+  --accent-red-soft: light-dark(#FEF2F2, rgba(239, 68, 68, 0.14));
+  --accent-red-border: light-dark(rgba(185, 28, 28, 0.32), rgba(239, 68, 68, 0.38));
 
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --accent-neutral-soft: light-dark(#EEF1F4, rgba(139, 148, 158, 0.12));
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  /* Code Syntax Highlighting Tokens */
+  --code-key: light-dark(#0550AE, #79C0FF);
+  --code-string: light-dark(#1F2328, #E6EDF3);
+  --code-number: light-dark(#953800, #F59E0B);
+  --code-bool: light-dark(#047857, #7EE787);
+  --code-punct: light-dark(#57606A, #8B949E);
+  --code-gutter: light-dark(#8C959F, #484F58);
+  --code-hit-danger-bg: light-dark(rgba(185, 28, 28, 0.14), rgba(239, 68, 68, 0.24));
+  --code-hit-danger-ink: light-dark(#991B1B, #FCA5A5);
+  --code-hit-safe-bg: light-dark(rgba(180, 83, 9, 0.14), rgba(245, 158, 11, 0.2));
+  --code-hit-safe-ink: light-dark(#92400E, #FCD34D);
+
+  --shadow-subtle: 0 1px 2px light-dark(rgba(31, 35, 40, 0.04), rgba(0, 0, 0, 0.25));
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
 }
 
 html[data-theme="light"] {
