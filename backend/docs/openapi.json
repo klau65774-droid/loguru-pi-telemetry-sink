@@ -1,0 +1,2002 @@
+{
+  "components": {
+    "schemas": {
+      "BenchmarksResponse": {
+        "properties": {
+          "all_ci_gates_passed": {
+            "title": "All Ci Gates Passed",
+            "type": "boolean"
+          },
+          "ci_gates": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "title": "Ci Gates",
+            "type": "object"
+          },
+          "generated_at_utc": {
+            "title": "Generated At Utc",
+            "type": "string"
+          },
+          "metrics_sha256": {
+            "title": "Metrics Sha256",
+            "type": "string"
+          },
+          "sealed_dataset_sha256s": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Sealed Dataset Sha256S",
+            "type": "object"
+          },
+          "tier1": {
+            "additionalProperties": true,
+            "title": "Tier1",
+            "type": "object"
+          },
+          "tier2": {
+            "additionalProperties": true,
+            "title": "Tier2",
+            "type": "object"
+          },
+          "tier3": {
+            "additionalProperties": true,
+            "title": "Tier3",
+            "type": "object"
+          },
+          "upstream_commit": {
+            "title": "Upstream Commit",
+            "type": "string"
+          },
+          "upstream_meta_sha256": {
+            "title": "Upstream Meta Sha256",
+            "type": "string"
+          },
+          "upstream_repo": {
+            "title": "Upstream Repo",
+            "type": "string"
+          }
+        },
+        "required": [
+          "generated_at_utc",
+          "upstream_repo",
+          "upstream_commit",
+          "upstream_meta_sha256",
+          "metrics_sha256",
+          "all_ci_gates_passed",
+          "ci_gates",
+          "sealed_dataset_sha256s",
+          "tier1",
+          "tier2",
+          "tier3"
+        ],
+        "title": "BenchmarksResponse",
+        "type": "object"
+      },
+      "CustomInspectRequest": {
+        "properties": {
+          "cpu_temp_c": {
+            "default": 58.0,
+            "maximum": 120.0,
+            "minimum": 0.0,
+            "title": "Cpu Temp C",
+            "type": "number"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 400,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "extra_json": {
+            "default": "{}",
+            "maxLength": 32768,
+            "title": "Extra Json",
+            "type": "string"
+          },
+          "is_critical_safety_event": {
+            "default": false,
+            "title": "Is Critical Safety Event",
+            "type": "boolean"
+          },
+          "level": {
+            "maxLength": 16,
+            "minLength": 1,
+            "title": "Level",
+            "type": "string"
+          },
+          "message": {
+            "maxLength": 16384,
+            "title": "Message",
+            "type": "string"
+          },
+          "ram_used_mb": {
+            "default": 1650.0,
+            "maximum": 16384.0,
+            "minimum": 0.0,
+            "title": "Ram Used Mb",
+            "type": "number"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "required": [
+          "level",
+          "message"
+        ],
+        "title": "CustomInspectRequest",
+        "type": "object"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "request_id": {
+            "title": "Request Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "request_id"
+        ],
+        "title": "ErrorDetail",
+        "type": "object"
+      },
+      "ErrorEnvelope": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "title": "ErrorEnvelope",
+        "type": "object"
+      },
+      "GuardVerdict": {
+        "properties": {
+          "accepted": {
+            "title": "Accepted",
+            "type": "boolean"
+          },
+          "ansi_stripped": {
+            "title": "Ansi Stripped",
+            "type": "integer"
+          },
+          "control_chars_escaped": {
+            "title": "Control Chars Escaped",
+            "type": "integer"
+          },
+          "crlf_neutralized": {
+            "title": "Crlf Neutralized",
+            "type": "integer"
+          },
+          "dropped_oldest_total": {
+            "title": "Dropped Oldest Total",
+            "type": "integer"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "non_finite_floats_sanitized": {
+            "title": "Non Finite Floats Sanitized",
+            "type": "integer"
+          },
+          "ram_pressure_state": {
+            "title": "Ram Pressure State",
+            "type": "string"
+          },
+          "record_bytes": {
+            "title": "Record Bytes",
+            "type": "integer"
+          },
+          "record_sha256": {
+            "title": "Record Sha256",
+            "type": "string"
+          },
+          "redaction_classes_hit": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Redaction Classes Hit",
+            "type": "array"
+          },
+          "ring_bytes": {
+            "title": "Ring Bytes",
+            "type": "integer"
+          },
+          "ring_capacity": {
+            "title": "Ring Capacity",
+            "type": "integer"
+          },
+          "ring_size": {
+            "title": "Ring Size",
+            "type": "integer"
+          },
+          "sanitized_message": {
+            "title": "Sanitized Message",
+            "type": "string"
+          },
+          "serialized_json": {
+            "title": "Serialized Json",
+            "type": "string"
+          },
+          "shed_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shed Reason"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/StageTraceOut"
+            },
+            "title": "Stages",
+            "type": "array"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "thermal_state": {
+            "title": "Thermal State",
+            "type": "string"
+          },
+          "total_redactions": {
+            "title": "Total Redactions",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "accepted",
+          "thermal_state",
+          "ram_pressure_state",
+          "sanitized_message",
+          "serialized_json",
+          "record_bytes",
+          "record_sha256",
+          "crlf_neutralized",
+          "ansi_stripped",
+          "control_chars_escaped",
+          "total_redactions",
+          "redaction_classes_hit",
+          "non_finite_floats_sanitized",
+          "ring_size",
+          "ring_capacity",
+          "ring_bytes",
+          "dropped_oldest_total",
+          "stages"
+        ],
+        "title": "GuardVerdict",
+        "type": "object"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "InspectResponse": {
+        "properties": {
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "guard": {
+            "$ref": "#/components/schemas/GuardVerdict"
+          },
+          "preset_id": {
+            "title": "Preset Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "upstream": {
+            "$ref": "#/components/schemas/UpstreamVerdict"
+          }
+        },
+        "required": [
+          "preset_id",
+          "title",
+          "description",
+          "upstream",
+          "guard"
+        ],
+        "title": "InspectResponse",
+        "type": "object"
+      },
+      "LabSimulateRequest": {
+        "properties": {
+          "stress": {
+            "$ref": "#/components/schemas/StressConfig"
+          },
+          "wal_ledger": {
+            "$ref": "#/components/schemas/WalLedgerConfig"
+          }
+        },
+        "title": "LabSimulateRequest",
+        "type": "object"
+      },
+      "LabSimulateResponse": {
+        "properties": {
+          "stress": {
+            "$ref": "#/components/schemas/StressSummaryOut"
+          },
+          "wal_ledger": {
+            "$ref": "#/components/schemas/WalRecoveryOut"
+          }
+        },
+        "required": [
+          "stress",
+          "wal_ledger"
+        ],
+        "title": "LabSimulateResponse",
+        "type": "object"
+      },
+      "MetaResponse": {
+        "properties": {
+          "pi4b_defaults": {
+            "additionalProperties": true,
+            "title": "Pi4B Defaults",
+            "type": "object"
+          },
+          "redaction_classes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Redaction Classes",
+            "type": "array"
+          },
+          "service_name": {
+            "title": "Service Name",
+            "type": "string"
+          },
+          "service_version": {
+            "title": "Service Version",
+            "type": "string"
+          },
+          "upstream_commit": {
+            "title": "Upstream Commit",
+            "type": "string"
+          },
+          "upstream_file_count": {
+            "title": "Upstream File Count",
+            "type": "integer"
+          },
+          "upstream_license": {
+            "title": "Upstream License",
+            "type": "string"
+          },
+          "upstream_meta_sha256": {
+            "title": "Upstream Meta Sha256",
+            "type": "string"
+          },
+          "upstream_repo": {
+            "title": "Upstream Repo",
+            "type": "string"
+          },
+          "upstream_total_bytes": {
+            "title": "Upstream Total Bytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "service_name",
+          "service_version",
+          "upstream_repo",
+          "upstream_commit",
+          "upstream_license",
+          "upstream_file_count",
+          "upstream_total_bytes",
+          "upstream_meta_sha256",
+          "pi4b_defaults",
+          "redaction_classes"
+        ],
+        "title": "MetaResponse",
+        "type": "object"
+      },
+      "PresetInspectRequest": {
+        "properties": {
+          "preset_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Preset Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "preset_id"
+        ],
+        "title": "PresetInspectRequest",
+        "type": "object"
+      },
+      "PresetListResponse": {
+        "properties": {
+          "presets": {
+            "items": {
+              "$ref": "#/components/schemas/PresetSummary"
+            },
+            "title": "Presets",
+            "type": "array"
+          }
+        },
+        "required": [
+          "presets"
+        ],
+        "title": "PresetListResponse",
+        "type": "object"
+      },
+      "PresetSummary": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "cpu_temp_c": {
+            "title": "Cpu Temp C",
+            "type": "number"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "extra_json": {
+            "title": "Extra Json",
+            "type": "string"
+          },
+          "is_critical_safety_event": {
+            "title": "Is Critical Safety Event",
+            "type": "boolean"
+          },
+          "level": {
+            "title": "Level",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "preset_id": {
+            "title": "Preset Id",
+            "type": "string"
+          },
+          "ram_used_mb": {
+            "title": "Ram Used Mb",
+            "type": "number"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "preset_id",
+          "title",
+          "category",
+          "description",
+          "level",
+          "message",
+          "extra_json",
+          "ram_used_mb",
+          "cpu_temp_c",
+          "is_critical_safety_event"
+        ],
+        "title": "PresetSummary",
+        "type": "object"
+      },
+      "RedactionSpanOut": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "end": {
+            "title": "End",
+            "type": "integer"
+          },
+          "replacement": {
+            "title": "Replacement",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "category",
+          "start",
+          "end",
+          "replacement"
+        ],
+        "title": "RedactionSpanOut",
+        "type": "object"
+      },
+      "SecurityAuditRequest": {
+        "properties": {
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Idempotency Key"
+          },
+          "log_text": {
+            "default": "",
+            "maxLength": 65536,
+            "title": "Log Text",
+            "type": "string"
+          },
+          "payload_text": {
+            "default": "{\"event\":\"edge_audit\",\"status\":\"ok\"}",
+            "maxLength": 65536,
+            "title": "Payload Text",
+            "type": "string"
+          },
+          "record_replay": {
+            "default": false,
+            "title": "Record Replay",
+            "type": "boolean"
+          }
+        },
+        "title": "SecurityAuditRequest",
+        "type": "object"
+      },
+      "SecurityAuditResponse": {
+        "properties": {
+          "admission_accepted": {
+            "title": "Admission Accepted",
+            "type": "boolean"
+          },
+          "admission_reason": {
+            "title": "Admission Reason",
+            "type": "string"
+          },
+          "ansi_stripped": {
+            "title": "Ansi Stripped",
+            "type": "integer"
+          },
+          "categories_hit": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Categories Hit",
+            "type": "array"
+          },
+          "control_chars_escaped": {
+            "title": "Control Chars Escaped",
+            "type": "integer"
+          },
+          "crlf_neutralized": {
+            "title": "Crlf Neutralized",
+            "type": "integer"
+          },
+          "injection_detected": {
+            "title": "Injection Detected",
+            "type": "boolean"
+          },
+          "pickle_blocked": {
+            "title": "Pickle Blocked",
+            "type": "boolean"
+          },
+          "redacted_log_text": {
+            "title": "Redacted Log Text",
+            "type": "string"
+          },
+          "replay_accepted": {
+            "title": "Replay Accepted",
+            "type": "boolean"
+          },
+          "replay_reason": {
+            "title": "Replay Reason",
+            "type": "string"
+          },
+          "sanitized_log_text": {
+            "title": "Sanitized Log Text",
+            "type": "string"
+          },
+          "spans": {
+            "items": {
+              "$ref": "#/components/schemas/RedactionSpanOut"
+            },
+            "title": "Spans",
+            "type": "array"
+          },
+          "strict_json_valid": {
+            "title": "Strict Json Valid",
+            "type": "boolean"
+          },
+          "total_redactions": {
+            "title": "Total Redactions",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "admission_accepted",
+          "pickle_blocked",
+          "strict_json_valid",
+          "admission_reason",
+          "replay_accepted",
+          "replay_reason",
+          "sanitized_log_text",
+          "crlf_neutralized",
+          "ansi_stripped",
+          "control_chars_escaped",
+          "injection_detected",
+          "redacted_log_text",
+          "total_redactions",
+          "categories_hit",
+          "spans"
+        ],
+        "title": "SecurityAuditResponse",
+        "type": "object"
+      },
+      "StageTraceOut": {
+        "properties": {
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "duration_us": {
+            "title": "Duration Us",
+            "type": "number"
+          },
+          "stage": {
+            "title": "Stage",
+            "type": "string"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "stage",
+          "status",
+          "detail",
+          "duration_us"
+        ],
+        "title": "StageTraceOut",
+        "type": "object"
+      },
+      "StressConfig": {
+        "properties": {
+          "events_per_step": {
+            "default": 80,
+            "maximum": 300.0,
+            "minimum": 10.0,
+            "title": "Events Per Step",
+            "type": "integer"
+          },
+          "peak_ram_mb": {
+            "default": 3300.0,
+            "maximum": 4096.0,
+            "minimum": 512.0,
+            "title": "Peak Ram Mb",
+            "type": "number"
+          },
+          "peak_temp_c": {
+            "default": 83.0,
+            "maximum": 105.0,
+            "minimum": 30.0,
+            "title": "Peak Temp C",
+            "type": "number"
+          },
+          "start_ram_mb": {
+            "default": 1750.0,
+            "maximum": 4096.0,
+            "minimum": 256.0,
+            "title": "Start Ram Mb",
+            "type": "number"
+          },
+          "start_temp_c": {
+            "default": 58.0,
+            "maximum": 95.0,
+            "minimum": 25.0,
+            "title": "Start Temp C",
+            "type": "number"
+          }
+        },
+        "title": "StressConfig",
+        "type": "object"
+      },
+      "StressPointOut": {
+        "properties": {
+          "cpu_temp_c": {
+            "title": "Cpu Temp C",
+            "type": "number"
+          },
+          "guard_dropped_oldest": {
+            "title": "Guard Dropped Oldest",
+            "type": "integer"
+          },
+          "guard_ring_bytes": {
+            "title": "Guard Ring Bytes",
+            "type": "integer"
+          },
+          "guard_ring_depth": {
+            "title": "Guard Ring Depth",
+            "type": "integer"
+          },
+          "guard_shed_count": {
+            "title": "Guard Shed Count",
+            "type": "integer"
+          },
+          "ram_used_mb": {
+            "title": "Ram Used Mb",
+            "type": "number"
+          },
+          "step": {
+            "title": "Step",
+            "type": "integer"
+          },
+          "thermal_state": {
+            "title": "Thermal State",
+            "type": "string"
+          },
+          "upstream_buffer_bytes": {
+            "title": "Upstream Buffer Bytes",
+            "type": "integer"
+          },
+          "upstream_unbounded_queue_depth": {
+            "title": "Upstream Unbounded Queue Depth",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "step",
+          "cpu_temp_c",
+          "ram_used_mb",
+          "thermal_state",
+          "upstream_unbounded_queue_depth",
+          "upstream_buffer_bytes",
+          "guard_ring_depth",
+          "guard_ring_bytes",
+          "guard_shed_count",
+          "guard_dropped_oldest"
+        ],
+        "title": "StressPointOut",
+        "type": "object"
+      },
+      "StressSummaryOut": {
+        "properties": {
+          "guard_accepted_events": {
+            "title": "Guard Accepted Events",
+            "type": "integer"
+          },
+          "guard_dropped_oldest": {
+            "title": "Guard Dropped Oldest",
+            "type": "integer"
+          },
+          "guard_peak_bytes": {
+            "title": "Guard Peak Bytes",
+            "type": "integer"
+          },
+          "guard_peak_ring_depth": {
+            "title": "Guard Peak Ring Depth",
+            "type": "integer"
+          },
+          "guard_shed_events": {
+            "title": "Guard Shed Events",
+            "type": "integer"
+          },
+          "memory_bounded_within_cap": {
+            "title": "Memory Bounded Within Cap",
+            "type": "boolean"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/StressPointOut"
+            },
+            "title": "Points",
+            "type": "array"
+          },
+          "total_events": {
+            "title": "Total Events",
+            "type": "integer"
+          },
+          "upstream_peak_bytes": {
+            "title": "Upstream Peak Bytes",
+            "type": "integer"
+          },
+          "upstream_peak_queue_depth": {
+            "title": "Upstream Peak Queue Depth",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "points",
+          "total_events",
+          "guard_accepted_events",
+          "guard_shed_events",
+          "guard_dropped_oldest",
+          "upstream_peak_queue_depth",
+          "guard_peak_ring_depth",
+          "upstream_peak_bytes",
+          "guard_peak_bytes",
+          "memory_bounded_within_cap"
+        ],
+        "title": "StressSummaryOut",
+        "type": "object"
+      },
+      "UpstreamVerdict": {
+        "properties": {
+          "contains_raw_ansi_escape": {
+            "title": "Contains Raw Ansi Escape",
+            "type": "boolean"
+          },
+          "contains_raw_newline_injection": {
+            "title": "Contains Raw Newline Injection",
+            "type": "boolean"
+          },
+          "emitted_non_rfc8259_nan": {
+            "title": "Emitted Non Rfc8259 Nan",
+            "type": "boolean"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          },
+          "logged_output": {
+            "title": "Logged Output",
+            "type": "string"
+          },
+          "output_bytes": {
+            "title": "Output Bytes",
+            "type": "integer"
+          },
+          "plaintext_secret_leaked": {
+            "title": "Plaintext Secret Leaked",
+            "type": "boolean"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "unbounded_queue_risk": {
+            "title": "Unbounded Queue Risk",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status",
+          "logged_output",
+          "output_bytes",
+          "contains_raw_newline_injection",
+          "contains_raw_ansi_escape",
+          "emitted_non_rfc8259_nan",
+          "plaintext_secret_leaked",
+          "unbounded_queue_risk"
+        ],
+        "title": "UpstreamVerdict",
+        "type": "object"
+      },
+      "WalLedgerConfig": {
+        "properties": {
+          "batch_size": {
+            "default": 32,
+            "maximum": 128.0,
+            "minimum": 2.0,
+            "title": "Batch Size",
+            "type": "integer"
+          },
+          "committed_records": {
+            "default": 128,
+            "maximum": 512.0,
+            "minimum": 16.0,
+            "title": "Committed Records",
+            "type": "integer"
+          },
+          "uncommitted_in_flight": {
+            "default": 7,
+            "maximum": 64.0,
+            "minimum": 0.0,
+            "title": "Uncommitted In Flight",
+            "type": "integer"
+          }
+        },
+        "title": "WalLedgerConfig",
+        "type": "object"
+      },
+      "WalRecoveryOut": {
+        "properties": {
+          "batched_commits": {
+            "title": "Batched Commits",
+            "type": "integer"
+          },
+          "chain_verified": {
+            "title": "Chain Verified",
+            "type": "boolean"
+          },
+          "commit_reduction_pct": {
+            "title": "Commit Reduction Pct",
+            "type": "number"
+          },
+          "committed_before_crash": {
+            "title": "Committed Before Crash",
+            "type": "integer"
+          },
+          "head_hash": {
+            "title": "Head Hash",
+            "type": "string"
+          },
+          "recovered_after_crash": {
+            "title": "Recovered After Crash",
+            "type": "integer"
+          },
+          "recovery_rate_pct": {
+            "title": "Recovery Rate Pct",
+            "type": "number"
+          },
+          "synchronous_mode": {
+            "title": "Synchronous Mode",
+            "type": "string"
+          },
+          "unbatched_commits": {
+            "title": "Unbatched Commits",
+            "type": "integer"
+          },
+          "uncommitted_in_flight": {
+            "title": "Uncommitted In Flight",
+            "type": "integer"
+          },
+          "wal_mode": {
+            "title": "Wal Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "committed_before_crash",
+          "uncommitted_in_flight",
+          "recovered_after_crash",
+          "recovery_rate_pct",
+          "chain_verified",
+          "head_hash",
+          "unbatched_commits",
+          "batched_commits",
+          "commit_reduction_pct",
+          "wal_mode",
+          "synchronous_mode"
+        ],
+        "title": "WalRecoveryOut",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Hardened Raspberry Pi 4B (4 GB RAM, Cortex-A72) embedded AI telemetry & SQLite WAL audit sink.",
+    "title": "loguru-pi-telemetry-sink",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/benchmarks": {
+      "get": {
+        "operationId": "benchmarks_api_v1_benchmarks_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BenchmarksResponse"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Benchmarks"
+      }
+    },
+    "/api/v1/inspect/custom": {
+      "post": {
+        "operationId": "inspect_custom_api_v1_inspect_custom_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomInspectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectResponse"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Inspect Custom"
+      }
+    },
+    "/api/v1/inspect/preset": {
+      "post": {
+        "operationId": "inspect_preset_api_v1_inspect_preset_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PresetInspectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectResponse"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Inspect Preset"
+      }
+    },
+    "/api/v1/lab/simulate": {
+      "post": {
+        "operationId": "lab_simulate_api_v1_lab_simulate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LabSimulateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LabSimulateResponse"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Lab Simulate"
+      }
+    },
+    "/api/v1/meta": {
+      "get": {
+        "operationId": "meta_api_v1_meta_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetaResponse"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Meta"
+      }
+    },
+    "/api/v1/presets": {
+      "get": {
+        "operationId": "presets_api_v1_presets_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PresetListResponse"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Presets"
+      }
+    },
+    "/api/v1/security/audit": {
+      "post": {
+        "operationId": "security_audit_api_v1_security_audit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SecurityAuditRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecurityAuditResponse"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Security Audit"
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable",
+            "headers": {
+              "X-Request-Id": {
+                "required": true,
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Health"
+      }
+    }
+  }
+}

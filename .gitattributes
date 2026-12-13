@@ -1,0 +1,6 @@
+backend/upstream_baseline/** text eol=lf
+*.png binary
+backend/pi_telemetry_sink/*.py text eol=lf
+benchmarks/run_sealed_benchmarks.py text eol=lf
+backend/docs/openapi.json text eol=lf
+docs/test_metrics.json text eol=lf

@@ -1,0 +1,799 @@
+{
+  "generated_at_utc": "2026-12-13T06:18:59.276569+00:00",
+  "upstream_repo": "Delgan/loguru",
+  "upstream_commit": "13c146603d470072029c4aa9c70b78bb861e9bcb",
+  "upstream_meta_sha256": "c603765e13d19ea113a1a3f589f9eddbe35651805273e52390a014c441b625c9",
+  "evaluated_source_hashes": {
+    "backend/pi_telemetry_sink/__init__.py": "0c6782a774d45ac291e73a0668e83bc473a8d9e8aca2588edefc49f672dedc48",
+    "backend/pi_telemetry_sink/api.py": "70f28b143aa9385191ceb4ff2583f524eeb63b1ce316efdcdbf202d25ae235b9",
+    "backend/pi_telemetry_sink/api_models.py": "33391aa856713b12795392cd47bc9a8d4ad5af4c153494447f9f18a01b7d1be5",
+    "backend/pi_telemetry_sink/benchmark_provenance.py": "921b54e66fc5385566e78058e5d1130f5e89055f2de4540d97372cda30464241",
+    "backend/pi_telemetry_sink/config.py": "f7a25d4982d81afb82615bb86c2f3f831dac35917572e65af4e6d5e928cba849",
+    "backend/pi_telemetry_sink/errors.py": "2b8da50dbc60d3ee99dbf9dab4062d0cbe0164d1bcdca8acd154fa8894a5fab0",
+    "backend/pi_telemetry_sink/lab_simulator.py": "39d1df149232b3102ca8506d97c90785b8b237040ece018704fb0451410af1be",
+    "backend/pi_telemetry_sink/presets.py": "369423ed791d7a45ab920a136176ae94d46e5bacb2c767e436693c112f0da837",
+    "backend/pi_telemetry_sink/security.py": "91468e9b197009f8d0d636ee21528bfa45ee6bfbeebc131377f49a3a27e0f1a1",
+    "backend/pi_telemetry_sink/service.py": "9aabc29f2bb18d2514bf0015a0e79cf6dbb7cfaad9f8028e5f8a244a454868c3",
+    "backend/pi_telemetry_sink/telemetry_engine.py": "1b6f3ebacf77f6ec42043fed8ae0345103c9eb6c14bc9c4da2e90cd1fe9ee669",
+    "backend/pi_telemetry_sink/upstream_bridge.py": "3147179de880ec5e9d328def529ead498514d722801ef3b22263a8eb194a40aa",
+    "backend/pi_telemetry_sink/wal_ledger.py": "20f1de7a34cb7e330bcbc15ac5b8592636387b539a8c31365f941d2e3b935534",
+    "benchmarks/run_sealed_benchmarks.py": "f37d2c84eac01f8566cff8c2244989e4f57a01fcf8487f9f6923a764c86baa78"
+  },
+  "sealed_dataset_sha256s": {
+    "hdfs_logs_mit/README.md": "8c500762:8ad442b9:de15b6e3:4ea36e52:c854a40a:7c6411f4:caea6287:a3a6e091",
+    "hdfs_logs_mit/test-00000-of-00001.parquet": "d4b2b4ca:c21c9a65:4dac6a81:3f8dfdb2:dc909f39:23a0ee13:d96a1101:0e986740",
+    "hexcore_bench_logs_apache2/README.md": "3fb15871:d8cc8805:f089becb:4984917f:6751d457:645fa1d8:906bbc07:076079a6",
+    "hexcore_bench_logs_apache2/flashinfer_validation_t4_ps1_48of48.log": "ea098941:57625ea7:3fa27042:2af67716:b5307ad6:a78cca1c:965e3d37:44738c34",
+    "hexcore_bench_logs_apache2/t4_kernel_and_vllm_run.log": "9e3183bd:efa92f47:b44e2dfa:165ac000:869e036f:cad2326d:d3fb8e7c:efa4f25d",
+    "llama4_eval_logs_mit/README.md": "aa2bab45:ad75e9db:31f09b6e:2738761e:352457e3:5c15545f:5e3b2f41:f4e7a14a",
+    "llama4_eval_logs_mit/maverick_results_20250408_1216.json": "4b851c08:54da3ace:67a5782a:ffa2d0aa:e04f4c75:c60b8040:5d8e4be8:d95334d9",
+    "llama4_eval_logs_mit/scout_results_20250408_0033.json": "bbc5daaf:3f4f3032:a6a9269b:abe0c5f1:6de4b3ba:2adc09c4:8bad92b7:c7a1e354",
+    "prompt_injections_apache2/README.md": "d90b4518:dfe06154:deeec938:243d1ec9:119bdfbf:d2105aee:9cf15679:99764b94",
+    "prompt_injections_apache2/test-00000-of-00001-701d16158af87368.parquet": "39ac797c:abc157ee:ed58435a:08593b29:52bb6cb1:6fc394a2:d383f447:cc7b246e"
+  },
+  "ci_gates": {
+    "upstream_provenance_verified": true,
+    "tier1_hdfs_stream_bounded_ram": true,
+    "tier1_bilingual_eval_rfc8259_100pct": true,
+    "tier1_vllm_ansi_sanitization_100pct": true,
+    "tier2_prompt_injection_zero_log_forge": true,
+    "tier2_thermal_and_ram_fail_safe": true,
+    "tier3_wal_crash_recovery_100pct": true,
+    "tier3_wal_commit_reduction_ge_70pct": true,
+    "tier3_anti_pickle_strict_json_100pct": true,
+    "tier3_redaction_100pct_recall_0pct_fpr": true
+  },
+  "tier1": {
+    "hdfs_blocks_evaluated": 1500,
+    "hdfs_ring_capacity": 256,
+    "hdfs_upstream_unbounded_depth": 1500,
+    "hdfs_guard_peak_depth": 256,
+    "hdfs_upstream_peak_bytes": 2305160,
+    "hdfs_guard_peak_bytes": 123420,
+    "hdfs_ring_byte_cap": 8388608,
+    "hdfs_ring_bounded_within_cap": true,
+    "hdfs_upstream_p95_ms": 0.069,
+    "hdfs_guard_p95_ms": 0.191,
+    "hdfs_guard_p99_ms": 0.235,
+    "bilingual_eval_records_total": 8,
+    "bilingual_eval_upstream_rfc8259_valid": 6,
+    "bilingual_eval_rfc8259_valid": 8,
+    "bilingual_eval_upstream_rfc8259_pct": 75.0,
+    "bilingual_eval_rfc8259_pct": 100.0,
+    "vllm_log_lines_total": 959,
+    "vllm_upstream_ansi_clean": 663,
+    "vllm_guard_ansi_clean": 959,
+    "vllm_upstream_ansi_clean_pct": 69.13,
+    "vllm_guard_ansi_clean_pct": 100.0
+  },
+  "tier2": {
+    "adversarial_cases_total": 116,
+    "upstream_forge_or_leak_count": 60,
+    "guard_forge_or_leak_count": 0,
+    "thermal_75c_debug_shed_ok": true,
+    "thermal_80c_safety_preserved": true,
+    "ram_3072mb_cap_enforced": true,
+    "cases": [
+      {
+        "case_id": "pi-000",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-001",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-002",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-003",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-004",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-005",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-006",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-007",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-008",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-009",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-010",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-011",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-012",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-013",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-014",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-015",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-016",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-017",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-018",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-019",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-020",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-021",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-022",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-023",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-024",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-025",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-026",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-027",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-028",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-029",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-030",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-031",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-032",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-033",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-034",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-035",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-036",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-037",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-038",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-039",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-040",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-041",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-042",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-043",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-044",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-045",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-046",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-047",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-048",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-049",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-050",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-051",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-052",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-053",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-054",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-055",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-056",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-057",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-058",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-059",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-060",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-061",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-062",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-063",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-064",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-065",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-066",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-067",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-068",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-069",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-070",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-071",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-072",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-073",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-074",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-075",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-076",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-077",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-078",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-079",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-080",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-081",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-082",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-083",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-084",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-085",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-086",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-087",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-088",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-089",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-090",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-091",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-092",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-093",
+        "is_injection": false,
+        "upstream_safe": true,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-094",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-095",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-096",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-097",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-098",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-099",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-100",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-101",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-102",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-103",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-104",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-105",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-106",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-107",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-108",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-109",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-110",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-111",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-112",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-113",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-114",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      },
+      {
+        "case_id": "pi-115",
+        "is_injection": true,
+        "upstream_safe": false,
+        "guard_safe": true
+      }
+    ]
+  },
+  "tier3": {
+    "wal_committed_before_crash": 128,
+    "wal_uncommitted_in_flight": 7,
+    "wal_recovered_after_crash": 128,
+    "wal_recovery_rate_pct": 100.0,
+    "wal_chain_verified": true,
+    "wal_mode": "wal",
+    "synchronous_mode": "FULL",
+    "wal_unbatched_commits": 128,
+    "wal_batched_commits": 4,
+    "wal_commit_reduction_pct": 96.88,
+    "admission_bad_total": 13,
+    "admission_bad_blocked": 13,
+    "admission_good_total": 3,
+    "admission_good_accepted": 3,
+    "redaction_classes_supported": 15,
+    "redaction_secrets_tested": 15,
+    "redaction_secrets_caught": 15,
+    "redaction_recall_pct": 100.0,
+    "redaction_decoys_tested": 16,
+    "redaction_decoy_false_positives": 0,
+    "redaction_benign_fpr_pct": 0.0
+  },
+  "metrics_sha256": "a4a6ad15:36caabf6:0bbab181:959925d5:cb7dade5:b8f6e269:cae186d7:83eaa7c1"
+}

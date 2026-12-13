@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "loguru-pi-telemetry-sink"
+version = "0.1.0"
+description = "Hardened Raspberry Pi 4B (4 GB RAM, Cortex-A72) embedded AI telemetry, log-injection firewall, and SQLite WAL audit sink built atop unmodified Delgan/loguru"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "pydantic>=2.8.0",
+  "pydantic-settings>=2.4.0",
+  "colorama>=0.4.6 ; sys_platform=='win32'",
+  "win32-setctime>=1.2.0 ; sys_platform=='win32'",
+]
+
+[tool.hatch.build]
+include = [
+  "pi_telemetry_sink/**/*.py",
+  "upstream_baseline/**/*",
+  "LICENSE",
+  "README.md",
+]
+exclude = [
+  "**/__pycache__/**",
+  "**/*.pyc",
+  "**/*.pyo",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["pi_telemetry_sink"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"upstream_baseline" = "pi_telemetry_sink/_bundled_upstream"
+"LICENSE" = "pi_telemetry_sink/_licenses/LICENSE"
+"upstream_baseline/LICENSE" = "pi_telemetry_sink/_licenses/UPSTREAM_LICENSE"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_any_generics = true
+exclude = ["upstream_baseline"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+exclude = ["upstream_baseline"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S"]
+ignore = ["S101"]
